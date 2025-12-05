@@ -22,7 +22,7 @@ const useProduct = () => {
             }
 
             const data = await response.json();
-            setProductData(data);
+            setProductData(data?.data);
         } catch(error){
             setError(error)
         } finally{
