@@ -1,7 +1,9 @@
+import { useCartContext } from "../../context/CartContext";
 import { generateSKU } from "../../utils/generateSKU";
 import CrossSvg from "../icons/CrossSvg";
 
 export default function CartItemCard({ item }) {
+    const { updateQuantity, removeFromCart } = useCartContext();
     const product = item.product;
     const sku = generateSKU(product.title, product.id);
     return (
@@ -22,19 +24,24 @@ export default function CartItemCard({ item }) {
                         </p>
                     </div>
                     <button
-                        className="text-slate-400 hover:text-rose-500"
+                        className="text-slate-400 hover:text-rose-500 cursor-pointer"
                         aria-label="Remove"
+                        onClick={() => removeFromCart(item.id)}
                     >
                         <CrossSvg />
                     </button>
                 </div>
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <button className="h-8 w-8 rounded-full border border-slate-200 flex items-center justify-center hover:border-rose-300">
+                        <button
+                            className="h-8 w-8 rounded-full border border-slate-200 flex items-center justify-center hover:border-rose-300"
+                            onClick={() => updateQuantity(item.id, item.quantity - 1)}>
                             −
                         </button>
                         <span className="text-sm font-semibold">{item.quantity}</span>
-                        <button className="h-8 w-8 rounded-full border border-slate-200 flex items-center justify-center hover:border-rose-300">
+                        <button
+                            className="h-8 w-8 rounded-full border border-slate-200 flex items-center justify-center hover:border-rose-300"
+                            onClick={() => updateQuantity(item.id, item.quantity + 1)}>
                             +
                         </button>
                     </div>

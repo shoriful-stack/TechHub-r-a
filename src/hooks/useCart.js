@@ -22,12 +22,47 @@ const useCart = () => {
     }
 
     const removeFromCart = async (productId) => {
-        const response = await fetch(`http://localhost:9000/cart/${productId}`, {
-            method: "DELETE"
-        })
+        const cartItem = cart.find(item => item.productId === productId);
+        if (!cartItem) return;
 
-        if(response.ok){
-            setCart(prev => prev.filter(item => item.productId !== productId));
+        const response = await fetch(`http://localhost:9000/cart/${cartItem.id}`, {
+            method: "DELETE"
+        });
+
+        if (response.ok) {
+            setCart(prev => prev.filter(item => item.id !== cartItem.id));
+        }
+    }
+
+
+    const updateQuantity = async (cartItemId, newQuantity) => {
+        const item = cart.find((c) => c.id === cartItemId);
+        if (!item) return;
+
+        const stock = item.product.stock;
+
+        if (newQuantity < 1) return;
+        if (newQuantity > stock) {
+            alert(`Insufficient Stock. Available: ${stock}`);
+            return
+        }
+
+        const response = await fetch(`http://localhost:9000/cart/${cartItemId}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ quantity: newQuantity })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            setCart(prev =>
+                prev.map(item =>
+                    item.id === cartItemId ? { ...item, quantity: newQuantity } : item
+                )
+            );
+        } else {
+            alert(data.message || "Something went wrong!");
         }
     }
 
@@ -38,7 +73,8 @@ const useCart = () => {
     return {
         cart,
         addToCart,
-        removeFromCart
+        removeFromCart,
+        updateQuantity
     }
 }
 
