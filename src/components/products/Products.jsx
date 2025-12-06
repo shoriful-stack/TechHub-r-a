@@ -4,7 +4,7 @@ import ProductSkeleton from "../skeletons/ProductSkeleton"
 import ProductCard from "./ProductCard"
 import useDebounce from "../../hooks/useDebounce"
 import { useState } from "react"
-export default function Products({ searchValue }) {
+export default function Products({ searchValue, filters }) {
     const [sortParams, setSortParams] = useState({
         sortBy: "",
         order: ""
@@ -14,6 +14,11 @@ export default function Products({ searchValue }) {
         q: searchValue || "",
         sortBy: sortParams.sortBy,
         order: sortParams.order,
+
+        category: filters.category.join(","),
+        minPrice: filters.minPrice,
+        maxPrice: filters.maxPrice,
+        minRating: filters.minRating
     };
 
     const { productData, loading } = useProduct(queryParams);

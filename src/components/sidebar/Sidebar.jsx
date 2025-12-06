@@ -3,8 +3,16 @@ import CategoryFilter from "./CategoryFilter";
 import PriceFilter from "./PriceFilter";
 import RatingFilter from "./RatingFilter";
 
-export default function Sidebar() {
-    const { categoryData, loading, error } = useCategory();
+export default function Sidebar({ filters, setFilters }) {
+    const { categoryData } = useCategory();
+    const clearFilters = () => {
+        setFilters({
+            category: [],
+            minPrice: "",
+            maxPrice: "",
+            minRating: ""
+        });
+    };
     return (
         <>
             {/* Sidebar Filters */}
@@ -12,14 +20,14 @@ export default function Sidebar() {
                 <div className="soft-card p-6">
                     <div className="flex items-center justify-between mb-4">
                         <h3 className="text-lg font-semibold text-slate-900">Filters</h3>
-                        <button className="text-xs text-rose-500 font-semibold">Clear</button>
+                        <button onClick={clearFilters} className="text-xs text-rose-500 font-semibold cursor-pointer">Clear</button>
                     </div>
                     {/* Category Filter */}
-                    <CategoryFilter categories={categoryData} />
+                    <CategoryFilter categories={categoryData} filters={filters} setFilters={setFilters} />
                     {/* Price Filter */}
-                    <PriceFilter />
+                    <PriceFilter filters={filters} setFilters={setFilters} />
                     {/* Rating Filter */}
-                    <RatingFilter />
+                    <RatingFilter filters={filters} setFilters={setFilters} />
                 </div>
             </div>
         </>

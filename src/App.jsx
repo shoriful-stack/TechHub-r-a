@@ -7,6 +7,12 @@ import { useState } from "react";
 
 function App() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [filters, setFilters] = useState({
+    category: [],
+    minPrice: "",
+    maxPrice: "",
+    minRating: ""
+  });
 
   return (
     <>
@@ -14,8 +20,11 @@ function App() {
       <main className="max-w-6xl mx-auto px-4 py-12 space-y-10">
         <Hero />
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Sidebar />
-          <Products searchValue={searchQuery} />
+          <Sidebar filters={filters} setFilters={setFilters} />
+          <Products
+            searchValue={searchQuery}
+            filters={filters}
+          />
         </div>
       </main>
       <Footer />
