@@ -1,4 +1,9 @@
+import { useCartContext } from "../../context/CartContext";
+
 export default function ProductCard({ product }) {
+    const { cart, addToCart } = useCartContext();
+    const isInCart = cart.some(item => item.productId === product.id)
+
     const { image, title, rating_rate, rating_count, createdAt, price, description, stock } = product;
     return (
         <div className="soft-card overflow-hidden hover:-translate-y-1 transition-all">
@@ -36,9 +41,21 @@ export default function ProductCard({ product }) {
                         In Stock ({stock})
                     </span>
                 </div>
-                <button className="w-full button-primary py-2.5 rounded-lg font-semibold cursor-pointer">
-                    Add to Cart
-                </button>
+                {isInCart ? (
+                    <button
+                        onClick={() => removeFromCart(product.id)}
+                        className="w-full py-2.5 bg-rose-500 text-white rounded-lg font-semibold cursor-pointer"
+                    >
+                        Remove From Cart
+                    </button>
+                ) : (
+                    <button
+                        onClick={() => addToCart(product.id)}
+                        className="w-full py-2.5 button-primary rounded-lg font-semibold cursor-pointer"
+                    >
+                        Add to Cart
+                    </button>
+                )}
             </div>
         </div>
     );
