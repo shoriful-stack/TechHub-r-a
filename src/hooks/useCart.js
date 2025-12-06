@@ -1,16 +1,17 @@
 import { useState, useEffect } from "react";
 const useCart = () => {
     const [cart, setCart] = useState([]);
+    const baseURL = import.meta.env.VITE_API_URL;
 
     const fetchCart = async () => {
-        const response = await fetch("http://localhost:9000/cart");
+        const response = await fetch(`${baseURL}/cart`);
         const data = await response.json();
 
         setCart(data.data);
     }
 
     const addToCart = async (productId) => {
-        const response = await fetch("http://localhost:9000/cart", {
+        const response = await fetch(`${baseURL}/cart`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ productId, quantity: 1 }),
@@ -25,7 +26,7 @@ const useCart = () => {
         const cartItem = cart.find(item => item.productId === productId);
         if (!cartItem) return;
 
-        const response = await fetch(`http://localhost:9000/cart/${cartItem.id}`, {
+        const response = await fetch(`${baseURL}/cart/${cartItem.id}`, {
             method: "DELETE"
         });
 
@@ -47,7 +48,7 @@ const useCart = () => {
             return
         }
 
-        const response = await fetch(`http://localhost:9000/cart/${cartItemId}`, {
+        const response = await fetch(`${baseURL}/cart/${cartItemId}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ quantity: newQuantity })

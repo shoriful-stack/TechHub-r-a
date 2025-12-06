@@ -5,11 +5,12 @@ export default function ProductCard({ product }) {
     const isInCart = cart.some(item => item.productId === product.id)
 
     const { image, title, rating_rate, rating_count, createdAt, price, description, stock } = product;
+    const baseURL = import.meta.env.VITE_API_URL;
     return (
         <div className="soft-card overflow-hidden hover:-translate-y-1 transition-all">
             <div className="aspect-square bg-linear-to-br from-slate-100 via-white to-rose-50 flex items-center justify-center">
                 <img
-                    src={`http://localhost:9000/${image}`}
+                    src={`${baseURL}/${image}`}
                     alt={title}
                     className="w-full h-full object-cover"
                 />

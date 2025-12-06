@@ -6,6 +6,7 @@ const useProduct = (params = {}) => {
         message: ""
     })
     const [error, setError] = useState(null);
+    const baseURL = import.meta.env.VITE_API_URL;
 
     const fetchProductData = async () => {
         try {
@@ -27,7 +28,7 @@ const useProduct = (params = {}) => {
             if (params.maxPrice) query.append("maxPrice", params.maxPrice);
             if (params.minRating) query.append("minRating", params.minRating);
 
-            let baseUrl = "http://localhost:9000/products";
+            let baseUrl = `${baseURL}/products`;
 
             if (params.q?.trim()) baseUrl += "/search";
             else if (params.category || params.minPrice || params.maxPrice || params.minRating) baseUrl += "/filter";

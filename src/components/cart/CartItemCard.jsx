@@ -6,10 +6,11 @@ export default function CartItemCard({ item }) {
     const { updateQuantity, removeFromCart } = useCartContext();
     const product = item.product;
     const sku = generateSKU(product.title, product.id);
+    const baseURl = import.meta.env.VITE_API_URL;
     return (
         <div className="soft-card p-4 flex gap-4">
             <img
-                src={`http://localhost:9000/${product.image}`}
+                src={`${baseURl}/${product.image}`}
                 alt="Apple Mac Pro"
                 className="w-24 h-24 object-cover rounded-lg bg-slate-100"
             />

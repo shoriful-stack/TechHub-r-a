@@ -6,6 +6,7 @@ const useCategory = () => {
         message: ""
     });
     const [error, setError] = useState(null);
+    const baseURL = import.meta.env.VITE_API_URL;
 
     const fetchCategoryData = async () => {
         try{
@@ -15,7 +16,7 @@ const useCategory = () => {
                 message: "Fetching category data..."
             })
 
-            const response = await fetch("http://localhost:9000/categories");
+            const response = await fetch(`${baseURL}/categories`);
 
             if(!response.ok){
                 const errorMessage = `Fetching categories data failed: ${response.status}`
