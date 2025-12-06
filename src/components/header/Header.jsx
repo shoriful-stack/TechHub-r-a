@@ -1,10 +1,10 @@
 import useDebounce from "../../hooks/useDebounce";
-import Cart from "./Cart";
+import CartMenu from "../cart/CartMenu";
 import Navbar from "./Navbar";
 import Search from "./Search";
 import { useState } from "react";
 
-export default function Header({ onSearch }) {
+export default function Header({ onSearch, onNavigate }) {
     const [inputValue, setInputValue] = useState("");
 
     const debouncedSearch = useDebounce((value) => {
@@ -24,7 +24,7 @@ export default function Header({ onSearch }) {
                     <Navbar />
                     <div className="flex items-center gap-3">
                         <Search searchValue={inputValue} onSearchChange={handleChange} />
-                        <Cart />
+                        <CartMenu onNavigate={onNavigate} />
                     </div>
                 </div>
             </nav>
