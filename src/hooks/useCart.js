@@ -21,6 +21,16 @@ const useCart = () => {
         setCart(prev => [...prev, data.data]);
     }
 
+    const removeFromCart = async (productId) => {
+        const response = await fetch(`http://localhost:9000/cart/${productId}`, {
+            method: "DELETE"
+        })
+
+        if(response.ok){
+            setCart(prev => prev.filter(item => item.productId !== productId));
+        }
+    }
+
     useEffect(() => {
         fetchCart();
     }, [])
@@ -28,6 +38,7 @@ const useCart = () => {
     return {
         cart,
         addToCart,
+        removeFromCart
     }
 }
 

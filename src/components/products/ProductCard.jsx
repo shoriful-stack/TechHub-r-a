@@ -1,7 +1,7 @@
 import { useCartContext } from "../../context/CartContext";
 
 export default function ProductCard({ product }) {
-    const { cart, addToCart } = useCartContext();
+    const { cart, addToCart, removeFromCart } = useCartContext();
     const isInCart = cart.some(item => item.productId === product.id)
 
     const { image, title, rating_rate, rating_count, createdAt, price, description, stock } = product;
