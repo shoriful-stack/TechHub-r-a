@@ -116,12 +116,14 @@ or
 
 ## 🔮 Future Improvements
 
-- Drag & drop with react-beautiful-dnd
+- Drag & drop to rearrange cart items
 
-- Add task priority levels
+- Persist cart in backend database (MongoDB/MySQL)
 
-- Add user authentication (Admin / User)
+- Add user authentication and profiles
 
-- Save tasks in database (MongoDB or MySQL)
+- Integrate payment gateway (Stripe, PayPal)
 
 - Add theme controller
+
+- Product reviews and ratings system
