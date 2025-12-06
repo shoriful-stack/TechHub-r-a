@@ -27,14 +27,12 @@ const useProduct = (params = {}) => {
             if (params.maxPrice) query.append("maxPrice", params.maxPrice);
             if (params.minRating) query.append("minRating", params.minRating);
 
-            let url = "";
-            if (params.q && params.q.trim() !== "") {
-                url = `http://localhost:9000/products/search?${query.toString()}`;
-            } else if (params.category || params.minPrice || params.maxPrice || params.minRating) {
-                url = `http://localhost:9000/products/filter?${query.toString()}`;
-            } else {
-                url = `http://localhost:9000/products`;
-            }
+            let baseUrl = "http://localhost:9000/products";
+
+            if (params.q?.trim()) baseUrl += "/search";
+            else if (params.category || params.minPrice || params.maxPrice || params.minRating) baseUrl += "/filter";
+
+            const url = `${baseUrl}?${query.toString()}`;
 
             const response = await fetch(url)
             if (!response.ok) {
